@@ -2,19 +2,20 @@
     "name": "WhereIsMy - Photo Location Tracker",
     "short_name": "WhereIsMy",
     "description": "Capture photos with GPS coordinates and track locations",
-    "start_url": "/WhereIsMy/index.html",
+    "start_url": "./index.html",
+    "scope": "./",
     "display": "standalone",
-    "background_color": "#667eea",
-    "theme_color": "#2196F3",
+    "background_color": "#f2f0eb",
+    "theme_color": "#f2f0eb",
     "orientation": "portrait",
     "icons": [
         {
-            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik05NiA0OEM3NC41IDQ4IDU3IDY1LjUgNTcgODdDNTcgMTA4LjUgNzQgMTM5IDk2IDE0NEMxMTggMTM5IDEzNSAxMDguNSAxMzUgODdDMTM1IDY1LjUgMTE3LjUgNDggOTYgNDhaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSI5NiIgY3k9Ijg3IiByPSIxNSIgZmlsbD0iIzY2N2VlYSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iMTkyIiB5Mj0iMTkyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHN2Zz4K",
+            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSI0MCIgZmlsbD0iI2VlZjFlZSIvPjxwYXRoIGQ9Ik05NiA0MEM3MyA0MCA1NC41IDU4LjUgNTQuNSA4MS41QzU0LjUgMTEyIDk2IDE1MiA5NiAxNTJDOTYgMTUyIDEzNy41IDExMiAxMzcuNSA4MS41QzEzNy41IDU4LjUgMTE5IDQwIDk2IDQwWiIgZmlsbD0iIzNmNmQ4OCIvPjxjaXJjbGUgY3g9Ijk2IiBjeT0iODEuNSIgcj0iMTYiIGZpbGw9IiNlZWYxZWUiLz48L3N2Zz4K",
             "sizes": "192x192",
             "type": "image/svg+xml"
         },
         {
-            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9InVybCgjZ3JhZGllbnQwX2xpbmVhcl8xXzEpIi8+CjxwYXRoIGQ9Ik0yNTYgMTI4QzIwMCAxMjggMTUyIDE3NiAxNTIgMjMyQzE1MiAyODggMjAwIDM3MiAyNTYgMzg0QzMxMiAzNzIgMzYwIDI4OCAzNjAgMjMyQzM2MCAxNzYgMzEyIDEyOCAyNTYgMTI4WiIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjMyIiByPSI0MCIgZmlsbD0iIzY2N2VlYSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudDBfbGluZWFyXzFfMSIgeDE9IjAiIHkxPSIwIiB4Mj0iNTEyIiB5Mj0iNTEyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHN2Zz4K",
+            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDYiIGZpbGw9IiNlZWYxZWUiLz48cGF0aCBkPSJNMjU2IDEwN0MxOTQuNyAxMDcgMTQ1IDE1Ni43IDE0NSAyMThDMTQ1IDI5OS4zIDI1NiA0MDUgMjU2IDQwNUMyNTYgNDA1IDM2NyAyOTkuMyAzNjcgMjE4QzM2NyAxNTYuNyAzMTcuMyAxMDcgMjU2IDEwN1oiIGZpbGw9IiMzZjZkODgiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyMTgiIHI9IjQzIiBmaWxsPSIjZWVmMWVlIi8+PC9zdmc+Cg==",
             "sizes": "512x512",
             "type": "image/svg+xml"
         }

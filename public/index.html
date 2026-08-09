@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2196F3">
+    <meta name="theme-color" content="#f2f0eb">
     <title>WhereIsMy - Photo Location Tracker</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="styles.css">
@@ -21,8 +21,9 @@
                 <canvas id="canvas" style="display: none;"></canvas>
                 
                 <div class="controls">
-                    <button id="captureBtn">📸 Capture Photo</button>
+                    <button id="captureBtn" style="display: none;">📸 Capture Photo</button>
                     <button id="startCameraBtn" style="display: none;">📷 Start Camera</button>
+                    <button id="refreshBtn" class="secondary-btn">🔄 Check for Updates</button>
                 </div>
 
                 <div id="status" class="status"></div>
