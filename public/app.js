@@ -7,8 +7,18 @@ class WhereIsMyApp {
     }
 
     async initApp() {
-        await this.photoRepository.init();
+        // Wire up the buttons first, so the refresh action stays usable even if
+        // the database cannot be opened.
         this.setupEventListeners();
+
+        try {
+            await this.photoRepository.init();
+        } catch (error) {
+            console.error('Storage initialization failed:', error);
+            this.updateStatus('Storage unavailable. Photos cannot be saved on this device.');
+            return;
+        }
+
         this.loadPhotos();
         this.startCamera();
     }
@@ -17,16 +27,20 @@ class WhereIsMyApp {
     setupEventListeners() {
         document.getElementById('captureBtn').addEventListener('click', () => this.capturePhoto());
         document.getElementById('startCameraBtn').addEventListener('click', () => this.startCamera());
+        document.getElementById('refreshBtn').addEventListener('click', () => this.refreshApp());
     }
 
     async startCamera() {
         try {
             this.updateStatus('Starting camera...');
             const stream = await this.cameraAdapter.startCamera();
-            
+
             const video = document.getElementById('video');
             video.srcObject = stream;
-            
+
+            // Only offer capture once the video really has a frame to draw.
+            await this.cameraAdapter.waitForVideoReady(video);
+
             document.getElementById('startCameraBtn').style.display = 'none';
             document.getElementById('captureBtn').style.display = 'block';
             this.updateStatus('Camera ready. Tap capture to take photo.');
@@ -137,6 +151,39 @@ class WhereIsMyApp {
         } catch (error) {
             console.error('Delete error:', error);
             this.updateStatus('Error deleting photo');
+        }
+    }
+
+    // Drops every cache entry and re-checks the service worker script, so the
+    // next load is guaranteed to come from the network. Saved photos live in
+    // IndexedDB and are not affected.
+    async refreshApp() {
+        this.updateStatus('Clearing cached files...');
+
+        try {
+            if ('caches' in window) {
+                const cacheNames = await caches.keys();
+                await Promise.all(cacheNames.map(name => caches.delete(name)));
+            }
+
+            if ('serviceWorker' in navigator) {
+                const registration = await navigator.serviceWorker.getRegistration();
+                if (registration) {
+                    try {
+                        await registration.update();
+                    } catch (error) {
+                        // Offline, or the script is unchanged - reloading is still worthwhile.
+                        console.warn('Service worker update check failed:', error);
+                    }
+                }
+            }
+
+            this.cameraAdapter.stopCamera();
+            this.updateStatus('Cache cleared. Reloading...');
+            setTimeout(() => location.reload(), 400);
+        } catch (error) {
+            console.error('Cache invalidation failed:', error);
+            this.updateStatus('Could not clear the cache. Please try again.');
         }
     }
 

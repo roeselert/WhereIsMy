@@ -1,3 +1,29 @@
+/*
+ * Scandinavian palette: warm off-white paper, muted nordic blue, soft clay for
+ * destructive actions. Light, low contrast surfaces with thin hairline borders
+ * instead of heavy shadows and gradients.
+ */
+:root {
+    --color-bg: #f2f0eb;
+    --color-surface: #ffffff;
+    --color-surface-muted: #f7f6f3;
+    --color-border: #e3ded4;
+    --color-text: #2f3b40;
+    --color-text-muted: #646d72;
+    --color-accent: #3f6d88;
+    --color-accent-soft: #dfe8ed;
+    --color-danger: #9c5f57;
+    --color-danger-soft: #f0e3e0;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    --shadow-soft: 0 1px 2px rgba(47, 59, 64, 0.04);
+    --shadow-lift: 0 4px 16px rgba(47, 59, 64, 0.08);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,9 +32,10 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--color-bg);
     min-height: 100vh;
-    color: #333;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -20,86 +47,108 @@ body {
 header {
     text-align: center;
     margin-bottom: 30px;
-    color: white;
+    color: var(--color-text);
 }
 
 header h1 {
     font-size: 2.5rem;
     font-weight: 300;
+    letter-spacing: 0.02em;
     margin-bottom: 10px;
 }
 
 header p {
     font-size: 1.1rem;
-    opacity: 0.9;
+    color: var(--color-text-muted);
 }
 
 main {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
     overflow: hidden;
 }
 
 .capture-section {
     padding: 30px;
     text-align: center;
-    background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+    background: var(--color-surface);
 }
 
 #video {
     width: 100%;
     max-width: 400px;
     height: auto;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
     margin-bottom: 20px;
-    background: #000;
+    background: var(--color-surface-muted);
 }
 
 .controls {
     margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 button {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    font-size: 1.1rem;
-    border-radius: 50px;
+    background: var(--color-accent);
+    color: #ffffff;
+    border: 1px solid transparent;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-family: inherit;
+    border-radius: var(--radius-pill);
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-    margin: 0 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    background: #345a71;
+    transform: translateY(-1px);
 }
 
 button:active {
     transform: translateY(0);
 }
 
+button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.secondary-btn {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    border-color: var(--color-border);
+}
+
+.secondary-btn:hover {
+    background: #d2dfe6;
+}
+
 .delete-btn {
-    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+    border-color: var(--color-border);
     font-size: 0.9rem;
     padding: 8px 16px;
 }
 
 .delete-btn:hover {
-    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+    background: #e6d2ce;
 }
 
 .status {
     margin-top: 15px;
     padding: 10px 20px;
-    background: #f8f9fa;
-    border-radius: 20px;
-    border: 1px solid #e9ecef;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
     opacity: 0;
     transition: opacity 0.3s ease;
     font-size: 0.95rem;
@@ -111,14 +160,16 @@ button:active {
 
 .list-section {
     padding: 30px;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
 }
 
 .list-section h2 {
     font-size: 1.8rem;
     margin-bottom: 20px;
-    color: #495057;
+    color: var(--color-text);
     font-weight: 300;
+    letter-spacing: 0.02em;
 }
 
 .photo-list {
@@ -128,7 +179,7 @@ button:active {
 
 .empty-state {
     text-align: center;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-style: italic;
     padding: 40px 20px;
 }
@@ -137,23 +188,24 @@ button:active {
     display: flex;
     gap: 20px;
     padding: 20px;
-    border: 1px solid #e9ecef;
-    border-radius: 10px;
-    background: #f8f9fa;
-    transition: all 0.3s ease;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .photo-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lift);
 }
 
 .photo-thumbnail {
     width: 120px;
     height: 120px;
     object-fit: cover;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
 }
 
 .photo-info {
@@ -165,18 +217,18 @@ button:active {
 
 .photo-date {
     font-weight: 500;
-    color: #495057;
+    color: var(--color-text);
     font-size: 1.1rem;
 }
 
 .photo-coordinates {
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-family: monospace;
     font-size: 0.95rem;
 }
 
 .photo-accuracy {
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
@@ -190,42 +242,53 @@ button:active {
 .photo-actions button {
     font-size: 0.9rem;
     padding: 8px 16px;
-    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button,
+    .photo-item {
+        transition: none;
+    }
+
+    button:hover,
+    .photo-item:hover {
+        transform: none;
+    }
 }
 
 @media (max-width: 768px) {
     .container {
         padding: 10px;
     }
-    
+
     header h1 {
         font-size: 2rem;
     }
-    
+
     .capture-section {
         padding: 20px;
     }
-    
+
     #video {
         max-width: 100%;
         max-height: 300px;
     }
-    
+
     .photo-item {
         flex-direction: column;
         text-align: center;
     }
-    
+
     .photo-thumbnail {
         width: 150px;
         height: 150px;
         margin: 0 auto;
     }
-    
+
     .photo-actions {
         justify-content: center;
     }
-    
+
     button {
         padding: 12px 24px;
         font-size: 1rem;
@@ -236,17 +299,16 @@ button:active {
     #video {
         max-height: 250px;
     }
-    
+
     .capture-section {
         padding: 15px;
     }
-    
+
     .photo-actions {
         flex-direction: column;
     }
-    
+
     .photo-actions button {
         width: 100%;
-        margin: 5px 0;
     }
 }
